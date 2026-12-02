@@ -4,7 +4,7 @@
  */
 
 // ── Inlined API helpers (no ES module import needed) ───────────────────────
-var API_BASE = "";
+var API_BASE = "https://legal-aid-backend-ru8d.onrender.com";
 
 var store = {
   set: function(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch(e) {} },
@@ -317,3 +317,4 @@ function openGuideModal() {
   overlay.querySelector("#gclose").addEventListener("click", () => overlay.remove());
   overlay.addEventListener("click", e => { if (e.target === overlay) overlay.remove(); });
 }
+
