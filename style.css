@@ -800,3 +800,122 @@ label.browse-label:active {
   transform: translateY(0) !important;
   opacity: 0.9;
 }
+
+/* Responsive layout refinements */
+html { min-width: 320px; }
+
+img, svg, video { max-width: 100%; }
+
+button, input { font: inherit; }
+
+@media (max-width: 767px) {
+  .header-container {
+    padding: 10px 16px;
+    gap: 12px;
+  }
+
+  .logo-area { min-width: 0; gap: 8px; }
+  .logo-img { height: 30px; width: auto; }
+  .logo-text { min-width: 0; }
+  .logo-text h1 {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .logo-text .subtitle { font-size: 10px; }
+
+  .header-actions { gap: 6px; flex-shrink: 0; }
+  .lang-nav-selector { padding: 3px; gap: 2px; }
+  .lang-nav-btn { padding: 5px 8px; font-size: 12px; }
+  .guide-btn { display: none; }
+
+  main {
+    width: 100%;
+    margin-top: 82px;
+    margin-bottom: 28px;
+    padding: 0 16px;
+  }
+
+  .hero-section {
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .hero-badge {
+    max-width: 100%;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .hero-title { font-size: clamp(28px, 9vw, 38px); }
+  .hero-subtitle { font-size: 18px; }
+  .hero-desc { font-size: 14px; line-height: 1.55; }
+  .feature-tags { gap: 8px; margin-top: 4px; }
+  .glass-tag { padding: 7px 10px; font-size: 12px; }
+
+  .step-card { padding: 20px 16px; gap: 18px; }
+  .step-header { align-items: flex-start; gap: 12px; }
+  .text-btn { font-size: 12px; text-align: right; }
+  .interactive-glass {
+    min-height: 300px;
+    padding: 28px 16px;
+  }
+  .empty-state h3 { font-size: 18px; }
+  .hindi-text { font-size: 14px; }
+  .file-reqs {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+    border-radius: 14px;
+    padding: 7px 12px;
+  }
+  .browse-label, .sample-btn { width: 100%; justify-content: center; }
+  .scan-quality { padding: 12px; gap: 8px; }
+  .quality-info { gap: 10px; min-width: 0; }
+  .quality-info div { min-width: 0; }
+  .quality-info strong { font-size: 12px; }
+  .trust-indicators { gap: 8px; }
+  .trust-item { padding: 10px 6px; font-size: 11px; text-align: center; }
+
+  .bottom-steps { margin-top: 24px; gap: 12px; }
+  .interactive-card { padding: 16px; gap: 12px; }
+  .info-text p { font-size: 13px; }
+
+  .glass-footer { padding: 24px 16px; margin-top: 36px; }
+  .footer-right { flex-wrap: wrap; justify-content: center; gap: 8px 12px; }
+}
+
+@media (max-width: 420px) {
+  .logo-text .subtitle { display: none; }
+  .logo-text h1 { font-size: 15px; }
+  .logo-img { height: 28px; }
+  .lang-nav-btn { padding-inline: 6px; }
+  .trust-indicators { grid-template-columns: repeat(2, 1fr); }
+  .analyze-btn { padding: 16px 12px; font-size: 16px; }
+}
+
+/* Shared responsive rules for the processing and summary screens. */
+@media (max-width: 767px) {
+  .top-action-bar { margin-top: 68px !important; padding: 12px 16px !important; }
+  .top-action-bar > div { flex-wrap: wrap; min-width: 0; }
+  .top-action-bar > div:first-child > div { min-width: 0; }
+  #summary-filename { overflow-wrap: anywhere; }
+
+  .card { padding: 18px; }
+  .layout-grid, .processing-grid { gap: 16px !important; }
+  .centerpiece { padding: 24px 16px !important; }
+  .centerpiece [style*="border-top"] { flex-wrap: wrap; gap: 10px !important; }
+  .centerpiece [style*="border-top"] button { width: 100%; justify-content: center; }
+  .reassurance-box { padding: 16px; gap: 12px; }
+  .reassurance-box h3 { font-size: 17px !important; }
+  .checklist { gap: 18px !important; }
+  .check-item { gap: 10px !important; }
+  .check-content h3 { font-size: 14px; }
+  .chat-bubbles { height: 300px !important; }
+  .audio-player { padding: 16px; }
+}
+
+@media (max-width: 480px) {
+  .top-action-bar > div:last-child { width: 100%; }
+  .top-action-bar > div:last-child button { flex: 1; justify-content: center; min-width: 0; padding-inline: 10px; }
+  .meta-badge { font-size: 11px !important; padding: 6px 10px !important; }
+  .orb-container { transform: scale(.86); margin: -10px 0; }
+  .chat-input { padding-left: 14px; padding-right: 88px; }
+}
