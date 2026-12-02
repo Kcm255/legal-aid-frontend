@@ -5,8 +5,7 @@
  */
 
 // ── API base — empty string uses Vite proxy; set to http://localhost:5000 for direct ──
-var API_BASE = "";
-
+var API_BASE = "https://legal-aid-backend-ru8d.onrender.com";
 // ── Session storage helpers ─────────────────────────────────────────────────
 var store = {
   set: function(key, value) {
