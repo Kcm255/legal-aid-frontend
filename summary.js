@@ -338,17 +338,9 @@ function initSummaryPage() {
       return;
     }
 
-    // Windows SAPI may use an English voice and skip Devanagari, speaking only
-    // numbers. Use the browser's language voice for Hindi/Marathi narration.
-    if (audioScript && language !== "en" && "speechSynthesis" in window) {
-      browserSpeechText = audioScript;
-      audioEl.removeAttribute("src");
-      audioEl.load();
-      if (timeCurrent) timeCurrent.textContent = "00:00";
-      if (timeDuration) timeDuration.textContent = "--:--";
-      return;
-    }
-
+    // Always use the server-generated Gemini TTS file. Browser speech voices
+    // are not consistently available for Marathi and can fail silently.
+    browserSpeechText = "";
     audioEl.src = getAudioUrl(audioFilename);
     audioEl.load();
 
