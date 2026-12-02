@@ -95,6 +95,33 @@ function initSummaryPage() {
   // Loading overlay
   const loadingOverlay = document.getElementById("loading-overlay");
 
+  function showModelStatus(result) {
+    const offline = result?.summary_mode === "offline" || result?.model_available === false;
+    if (!offline) return false;
+
+    const notice = document.createElement("div");
+    notice.className = "model-unavailable-notice";
+    notice.innerHTML = `<span class="material-symbols-outlined">cloud_off</span>
+      <div><strong>Model not available</strong><br>
+      <span>${escHtml(result.model_message || "Only the OCR/rule-based summary is available. Model-based features are unavailable.")}</span></div>`;
+    const pageMain = document.querySelector("main");
+    if (pageMain) pageMain.prepend(notice);
+
+    if (chatInput) {
+      chatInput.disabled = true;
+      chatInput.placeholder = "Model not available";
+    }
+    if (micBtn) {
+      micBtn.disabled = true;
+      micBtn.title = "Model not available";
+    }
+    document.querySelectorAll(".suggested-chips .chip").forEach(button => {
+      button.disabled = true;
+      button.title = "Model not available";
+    });
+    return true;
+  }
+
   // ── Show filename ───────────────────────────────────────────────────────────
   if (filenameSpan) filenameSpan.textContent = filename;
 
@@ -125,6 +152,7 @@ function initSummaryPage() {
   const initFromResult = (result) => {
     resultData = result;
     if (loadingOverlay) loadingOverlay.style.display = "none";
+    showModelStatus(result);
     populateSummary(result);
     setupAudio(result.audio_filename, result.audio_script);
     setupInitialChat();
@@ -430,6 +458,10 @@ function initSummaryPage() {
   }
 
   async function submitChat(question) {
+    if (resultData?.summary_mode === "offline" || resultData?.model_available === false) {
+      showToast("Model not available. Only the OCR/rule-based summary is available.");
+      return;
+    }
     if (!question.trim()) return;
     if (!chatBox) return;
 
@@ -467,12 +499,20 @@ function initSummaryPage() {
 
   // Preset chips — globally accessible
   window.askPreset = (text) => {
+    if (resultData?.summary_mode === "offline" || resultData?.model_available === false) {
+      showToast("Model not available. Only the OCR/rule-based summary is available.");
+      return;
+    }
     if (chatInput) chatInput.value = text;
     submitChat(text);
   };
 
   // Mic button — Web Speech API
   window.simulateMic = () => {
+    if (resultData?.summary_mode === "offline" || resultData?.model_available === false) {
+      showToast("Model not available. Only the OCR/rule-based summary is available.");
+      return;
+    }
     if (!("webkitSpeechRecognition" in window || "SpeechRecognition" in window)) {
       showToast("Microphone input not supported in this browser.");
       return;

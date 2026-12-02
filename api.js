@@ -5,7 +5,7 @@
 
 // Empty string = use Vite's proxy (/api/* → http://localhost:5000)
 // Change to "http://localhost:5000" if not using the Vite dev server
-export const API_BASE = "";
+export const API_BASE = "https://legal-aid-backend-ru8d.onrender.com";
 
 async function readResponse(res, fallbackMessage) {
   const contentType = res.headers.get("content-type") || "";
