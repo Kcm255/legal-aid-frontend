@@ -346,6 +346,26 @@ main {
   max-width: 600px;
 }
 
+.shortcut-prompt {
+  width: min(100%, 620px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(141, 75, 0, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 248, 240, 0.82);
+  box-shadow: 0 8px 24px rgba(141, 75, 0, 0.08);
+  text-align: left;
+}
+
+.shortcut-copy { display: flex; align-items: center; gap: 12px; }
+.shortcut-copy strong { color: var(--text-main); font-size: 14px; }
+.shortcut-copy p { margin-top: 3px; color: var(--text-muted); font-size: 12px; }
+.shortcut-icon { color: var(--primary); font-size: 28px; }
+.shortcut-btn { flex-shrink: 0; white-space: nowrap; }
+
 .feature-tags {
   display: flex;
   flex-wrap: wrap;
@@ -847,6 +867,8 @@ button, input { font: inherit; }
   .hero-title { font-size: clamp(28px, 9vw, 38px); }
   .hero-subtitle { font-size: 18px; }
   .hero-desc { font-size: 14px; line-height: 1.55; }
+  .shortcut-prompt { align-items: stretch; flex-direction: column; gap: 12px; }
+  .shortcut-btn { width: 100%; justify-content: center; }
   .feature-tags { gap: 8px; margin-top: 4px; }
   .glass-tag { padding: 7px 10px; font-size: 12px; }
 

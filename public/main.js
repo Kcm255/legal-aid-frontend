@@ -64,8 +64,41 @@ function showError(message) {
 }
 
 // ── Main page init ───────────────────────────────────────────────────────────
+// Installable shortcut / PWA support.
+var deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", function(event) {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+function setupShortcutButton() {
+  var installBtn = document.getElementById("install-shortcut-btn");
+  if (!installBtn) return;
+  installBtn.addEventListener("click", async function() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      var choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === "accepted") showToast("Nyaya Mitra shortcut added.");
+      deferredInstallPrompt = null;
+      return;
+    }
+    showToast("Open your browser menu and choose 'Add to Home screen' or 'Install Nyaya Mitra'.");
+  });
+}
+
+function registerShortcutServiceWorker() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(function(error) {
+      console.warn("[NyayaMitra] Shortcut setup unavailable:", error);
+    });
+  }
+}
+
 function initMainPage() {
   console.log("[NyayaMitra] initMainPage() called");
+  setupShortcutButton();
+  registerShortcutServiceWorker();
 
   // DOM refs
   var langNavBtns   = document.querySelectorAll(".lang-nav-btn");
